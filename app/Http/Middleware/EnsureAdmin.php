@@ -8,16 +8,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureAdmin
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle(Request $request, Closure $next): Response
+     
+       public function handle(Request $request, Closure $next): Response
     {
+        if (!auth()->check() || auth()->user()->role !== 'admin') {
+            return redirect()->route('admin.login')->with('error', 'Admin access only.');
+        }
 
-       abort_unless($request->user()?->role === 'admin', 403);
-       
         return $next($request);
     }
+
 }
